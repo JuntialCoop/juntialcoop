@@ -142,3 +142,11 @@ button:focus-visible,
   }
 }
 
+
+/* Chat de respond.io: en móvil, el botón cerrado se sube por encima de la barra de pestañas.
+   El widget fija bottom con !important en línea, así que se desplaza con translate. */
+@media (max-width: 860px) {
+  iframe[title="Webchat Widget"]:not([state="widgetOpen"]) {
+    translate: 0 calc(-1 * (var(--tabbar-h, 64px) + env(safe-area-inset-bottom)));
+  }
+}

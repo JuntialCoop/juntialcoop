@@ -144,6 +144,7 @@ const es = {
             { list: [
               'Zoho Corporation B.V. (Países Bajos): software CRM en el que registramos y gestionamos las solicitudes de contacto. Los datos se alojan en su centro de datos de la Unión Europea.',
               'Hostinger: proveedor de alojamiento del sitio web.',
+              'Respond.io: plataforma del chat de atención de la web. Trata los mensajes y los datos que usted facilite al escribirnos por el chat.',
             ] },
             'Si algún proveedor accediera a los datos desde fuera del Espacio Económico Europeo, la transferencia se realizaría con las garantías adecuadas previstas en el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea.',
           ],
@@ -209,6 +210,7 @@ const es = {
           blocks: [
             'Algunos vídeos pueden mostrarse mediante YouTube en su modo de privacidad mejorada (youtube-nocookie.com). No se carga nada de YouTube hasta que usted pulsa el botón de reproducir; a partir de ese momento, YouTube (Google) puede almacenar información en su navegador conforme a su propia política de privacidad.',
             'El enlace a Google Maps del pie de página solo le lleva a la web de Google cuando hace clic en él.',
+            'El chat de atención de la web lo presta Respond.io. Para que el chat funcione y conserve la conversación, puede guardar en su navegador un identificador técnico. Respond.io lo trata como encargado de Juntial y según su propia política de privacidad.',
           ],
         },
         {
@@ -364,6 +366,7 @@ const en = {
             { list: [
               'Zoho Corporation B.V. (Netherlands): CRM software in which we record and manage contact requests. Data is hosted in its European Union data centre.',
               'Hostinger: website hosting provider.',
+              'Respond.io: platform behind the website support chat. It processes the messages and data you provide when you write to us through the chat.',
             ] },
             'Should any provider access the data from outside the European Economic Area, the transfer would be carried out with the appropriate safeguards provided for in the GDPR, such as the standard contractual clauses approved by the European Commission.',
           ],
@@ -429,6 +432,7 @@ const en = {
           blocks: [
             'Some videos may be displayed through YouTube in its privacy-enhanced mode (youtube-nocookie.com). Nothing is loaded from YouTube until you press play; from that moment, YouTube (Google) may store information in your browser in accordance with its own privacy policy.',
             'The Google Maps link in the footer only takes you to Google\'s website when you click it.',
+            'The website support chat is provided by Respond.io. To work and keep your conversation, it may store a technical identifier in your browser. Respond.io processes it on Juntial\'s behalf and under its own privacy policy.',
           ],
         },
         {
