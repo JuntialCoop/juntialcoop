@@ -44,6 +44,12 @@ export default defineConfig(({ mode }) => {
         fileName: 'api/contact.php',
         source: tpl.replace('__ZOHO_LEADS_URL__', url),
       })
+      // Intermediario de la herramienta interna juntial.es/tiktok -> Make.
+      this.emitFile({
+        type: 'asset',
+        fileName: 'api/tiktok.php',
+        source: readFileSync(resolve(process.cwd(), 'server/tiktok.php'), 'utf8'),
+      })
     },
   }
 

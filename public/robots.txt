@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /tiktok
 
 Sitemap: https://juntial.es/sitemap.xml

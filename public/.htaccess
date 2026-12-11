@@ -5,6 +5,9 @@ RewriteBase /
 # Formulario de contacto -> intermediario PHP hacia Zoho CRM
 RewriteRule ^api/contact/?$ api/contact.php [L]
 
+# Herramienta interna /tiktok -> intermediario PHP hacia Make
+RewriteRule ^api/tiktok/?$ api/tiktok.php [L]
+
 # SPA: cualquier ruta que no sea un archivo o carpeta real la sirve index.html
 # (así al recargar /about, /Real-life-cases, etc. no sale "Not Found")
 RewriteCond %{REQUEST_FILENAME} !-f

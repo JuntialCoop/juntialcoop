@@ -9,6 +9,7 @@ import CasosReales from './pages/CasosReales/CasosReales'
 import DesarrolloAMedida from './pages/DesarrolloAMedida/DesarrolloAMedida'
 import IntegracionZohoOne from './pages/IntegracionZohoOne/IntegracionZohoOne'
 import LegalPage from './pages/Legal/LegalPage'
+import TikTokPublisher from './pages/TikTokPublisher/TikTokPublisher'
 import { legalRoutes } from './data/company'
 import './App.css'
 
@@ -28,6 +29,8 @@ function App() {
           <Route path={legalRoutes.legal} element={<LegalPage doc="legal" />} />
           <Route path={legalRoutes.privacy} element={<LegalPage doc="privacy" />} />
           <Route path={legalRoutes.cookies} element={<LegalPage doc="cookies" />} />
+          {/* Herramienta interna: sin enlace en menús, solo accesible por URL */}
+          <Route path="/tiktok" element={<TikTokPublisher />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
