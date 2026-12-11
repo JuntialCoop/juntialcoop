@@ -48,7 +48,9 @@ async function callApi(body) {
   }
   if (!res.ok || !data) {
     const code = data?.error?.code || data?.error || `http_${res.status}`
-    throw new Error(typeof code === 'string' ? code : 'request_failed')
+    const detail = data?.detail || data?.error?.message || ''
+    const msg = typeof code === 'string' ? code : 'request_failed'
+    throw new Error(detail ? `${msg}: ${detail}` : msg)
   }
   if (data.error && data.error.code && data.error.code !== 'ok') {
     throw new Error(data.error.message || data.error.code)

@@ -113,9 +113,10 @@ if ($action === 'publish') {
     respond(413, ['error' => 'video_too_large']);
   }
 
-  // 2. Trozos según TikTok: < 5 MB va entero; si no, trozos de 10 MB y el último absorbe el resto.
+  // 2. Trozos según TikTok: hasta 64 MB va entero (un solo trozo del tamaño del vídeo);
+  //    si es mayor, trozos de 10 MB y el último absorbe el resto.
   $chunk = 10 * 1024 * 1024;
-  if ($size < 5 * 1024 * 1024) {
+  if ($size <= 64 * 1024 * 1024) {
     $chunkSize = $size;
     $chunks = 1;
   } else {
