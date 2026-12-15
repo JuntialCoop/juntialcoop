@@ -38,6 +38,7 @@ const Icon = {
   spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
   hex: <path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" />,
   chevron: <path d="m9 6 6 6-6 6" />,
+  blog: <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" />,
 }
 
 function Svg({ name, size = 24 }) {
@@ -61,6 +62,7 @@ export default function MobileTabBar() {
     { to: SERVICE_PATHS[0], icon: 'code', title: t('home.line1title'), desc: t('home.line1desc') },
     { to: SERVICE_PATHS[1], icon: 'spark', title: t('home.line2title'), desc: t('home.line2desc') },
     { to: SERVICE_PATHS[2], icon: 'hex', title: t('home.line3title'), desc: t('home.line3desc') },
+    { to: '/blog', icon: 'blog', title: t('blog.nav'), desc: t('blog.heading') },
   ]
 
   const tab = ({ isActive }) => `tabbar__item${isActive ? ' is-active' : ''}`

@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { ThemeProvider } from './context/ThemeContext'
 import { LanguageProvider } from './context/LanguageContext'
 import { ContactProvider } from './context/ContactContext'
+import { BlogAuthProvider } from './context/BlogAuthContext'
 import Splash, { shouldShowSplash } from './components/Splash/Splash'
 
 function Root() {
@@ -14,8 +15,10 @@ function Root() {
     <ThemeProvider>
       <LanguageProvider>
         <ContactProvider>
-          {showSplash && <Splash onFinish={() => setShowSplash(false)} />}
-          <App />
+          <BlogAuthProvider>
+            {showSplash && <Splash onFinish={() => setShowSplash(false)} />}
+            <App />
+          </BlogAuthProvider>
         </ContactProvider>
       </LanguageProvider>
     </ThemeProvider>
