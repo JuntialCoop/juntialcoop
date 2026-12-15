@@ -22,6 +22,10 @@ export const seo = {
       title: 'Casos reales de automatización e IA | Juntial',
       description: 'Ejemplos reales de automatizaciones e integraciones: presupuestos automáticos, cualificación de leads, facturas, cobros, agentes de IA 24/7 y más.',
     },
+    '/blog': {
+      title: 'Blog | Juntial — automatización, IA y Zoho',
+      description: 'Artículos, guías y casos reales de Juntial sobre automatización, agentes de IA, desarrollo a medida y Zoho One.',
+    },
     '/about': {
       title: 'Quiénes somos | Juntial, cooperativa de automatización e IA',
       description: 'Juntial, Coop. V. es una cooperativa de Cox (Alicante) que diseña e integra automatización e inteligencia artificial a medida para pymes.',
@@ -59,6 +63,10 @@ export const seo = {
     '/Real-life-cases': {
       title: 'Real automation and AI use cases | Juntial',
       description: 'Real examples of automations and integrations: automatic quotes, lead qualification, invoices, collections, 24/7 AI agents and more.',
+    },
+    '/blog': {
+      title: 'Blog | Juntial — automation, AI and Zoho',
+      description: 'Articles, guides and real case studies from Juntial on automation, AI agents, custom development and Zoho One.',
     },
     '/about': {
       title: 'About us | Juntial, automation and AI cooperative',
@@ -98,6 +106,10 @@ export const seo = {
       title: 'Cas réels d\'automatisation et d\'IA | Juntial',
       description: 'Exemples réels d\'automatisations et d\'intégrations : devis automatiques, qualification de leads, factures, relances, agents d\'IA 24/7 et plus.',
     },
+    '/blog': {
+      title: "Blog | Juntial — automatisation, IA et Zoho",
+      description: "Articles, guides et cas réels de Juntial sur l'automatisation, les agents IA, le développement sur mesure et Zoho One.",
+    },
     '/about': {
       title: 'Qui sommes-nous | Juntial, coopérative d\'automatisation et d\'IA',
       description: 'Juntial, Coop. V. est une coopérative de Cox (Alicante, Espagne) qui conçoit et intègre l\'automatisation et l\'IA sur mesure pour les PME.',
@@ -135,6 +147,10 @@ export const seo = {
     '/Real-life-cases': {
       title: 'Casos reals d\'automatització i IA | Juntial',
       description: 'Exemples reals d\'automatitzacions i integracions: pressupostos automàtics, qualificació de leads, factures, cobraments, agents d\'IA 24/7 i més.',
+    },
+    '/blog': {
+      title: "Blog | Juntial — automatització, IA i Zoho",
+      description: "Articles, guies i casos reals de Juntial sobre automatització, agents d'IA, desenvolupament a mida i Zoho One.",
     },
     '/about': {
       title: 'Qui som | Juntial, cooperativa d\'automatització i IA',

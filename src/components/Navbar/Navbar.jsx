@@ -19,6 +19,7 @@ export default function Navbar() {
     { to: '/integration-zoho-one', label: t('nav.zoho') },
     { to: '/Real-life-cases', label: t('nav.cases') },
     { to: '/about', label: t('nav.about') },
+    { to: '/blog', label: t('blog.nav') },
   ]
 
   return (

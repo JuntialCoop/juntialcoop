@@ -10,6 +10,12 @@ import DesarrolloAMedida from './pages/DesarrolloAMedida/DesarrolloAMedida'
 import IntegracionZohoOne from './pages/IntegracionZohoOne/IntegracionZohoOne'
 import LegalPage from './pages/Legal/LegalPage'
 import TikTokPublisher from './pages/TikTokPublisher/TikTokPublisher'
+import { lazy, Suspense } from 'react'
+// Blog y admin se cargan solo al entrar (no pesan en el resto de la web)
+const Blog = lazy(() => import('./pages/Blog/Blog'))
+const BlogPost = lazy(() => import('./pages/Blog/BlogPost'))
+const Admin = lazy(() => import('./pages/Admin/Admin'))
+const wrap = (el) => <Suspense fallback={<div className="page" />}>{el}</Suspense>
 import { legalRoutes } from './data/company'
 import './App.css'
 
@@ -22,6 +28,8 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/blog" element={wrap(<Blog />)} />
+          <Route path="/blog/:slug" element={wrap(<BlogPost />)} />
           <Route path="/Real-life-cases" element={<CasosReales />} />
           <Route path="/Custom-development" element={<DesarrolloAMedida />} />
           <Route path="/automation-ai" element={<AutomatizacionEIa />} />
@@ -33,6 +41,8 @@ function App() {
           <Route path="/tiktok" element={<TikTokPublisher />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
+        {/* Panel del blog: fuera del Layout, sin enlace en menús */}
+        <Route path="/admin/*" element={wrap(<Admin />)} />
       </Routes>
     </BrowserRouter>
   )
