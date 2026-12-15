@@ -111,6 +111,15 @@
 .navbar__burger.is-open span:nth-child(2) { opacity: 0; }
 .navbar__burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
+/* Escritorio: 7 enlaces caben en la píldora; por debajo de 1400px pasa al menú hamburguesa */
+@media (min-width: 1401px) {
+  .navbar__inner { gap: 18px; padding: 14px 20px; max-width: 1400px; }
+  .navbar__links { gap: 20px; }
+  .navbar__link { font-size: 14.5px; }
+  .navbar__actions { gap: 10px; }
+  .navbar__cta { padding: 11px 20px; }
+}
+
 /* Cuando el menú móvil está abierto, la píldora se convierte en un panel
    con esquinas suaves (no totalmente redondeado) para poder acomodar la
    lista de links debajo sin verse extraña. */
@@ -118,13 +127,14 @@
   border-radius: 28px;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1400px) {
   .navbar {
     padding: 16px 20px 0;
   }
   .navbar__inner {
     padding: 12px 20px;
     flex-wrap: wrap;
+    row-gap: 0; /* el menú plegado no deja hueco debajo */
   }
   .navbar__links {
     order: 3;
@@ -137,7 +147,7 @@
     transition: max-height .3s ease;
   }
   .navbar__links.is-open {
-    max-height: 400px;
+    max-height: 520px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
     margin-top: 12px;
