@@ -19,11 +19,26 @@ export function Bubble({ size = 18 }) {
   )
 }
 
+// Miniatura: portada (imagen o vídeo) o, si no hay, la primera imagen/vídeo del artículo (media lo da la API)
 export function Cover({ post, className = '' }) {
-  const color = post.category?.color || 'var(--blue-tint)'
-  return post.coverImage?.url
-    ? <img className={`blog-cover ${className}`} src={post.coverImage.url} alt={post.coverImage.alt || ''} loading="lazy" />
-    : <div className={`blog-cover blog-cover--empty ${className}`} style={{ background: color }} aria-hidden="true" />
+  const m = post.media || (post.coverImage?.url ? { type: 'image', url: post.coverImage.url, alt: post.coverImage.alt } : null)
+  if (m?.type === 'image') return <img className={`blog-cover ${className}`} src={m.url} alt={m.alt || ''} loading="lazy" />
+  if (m?.type === 'video') {
+    const thumb = m.poster || (m.provider === 'youtube' && m.videoId ? `https://i.ytimg.com/vi/${m.videoId}/hqdefault.jpg` : '')
+    return (
+      <div className={`blog-cover blog-cover--video ${className}`}>
+        {thumb
+          ? <img src={thumb} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none" }} />
+          : m.provider === 'file'
+            ? <video src={`${m.url}#t=0.5`} muted playsInline preload="metadata" aria-hidden="true" />
+            : null}
+        <span className="blog-cover__play" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      </div>
+    )
+  }
+  return <div className={`blog-cover blog-cover--empty ${className}`} style={{ background: post.category?.color || 'var(--blue-tint)' }} aria-hidden="true" />
 }
 
 function Meta({ post, lang, tb }) {

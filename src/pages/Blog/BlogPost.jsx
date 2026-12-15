@@ -136,6 +136,7 @@ export default function BlogPost() {
   const tree = useMemo(() => {
     const by = {}
     comments.forEach((c) => { (by[c.parent || 'root'] ||= []).push(c) })
+    if (by.root) by.root = [...by.root].sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt))
     return by
   }, [comments])
 
@@ -236,7 +237,7 @@ export default function BlogPost() {
           </div>
         </div>
 
-        {post.coverVideo?.embedUrl
+        {post.coverVideo?.url
           ? <BlogBlocks blocks={[{ type: 'video', data: post.coverVideo }]} />
           : post.coverImage?.url && <Cover post={post} className="bp-cover" />}
 

@@ -272,7 +272,9 @@ export function ArticleEditor() {
             <div className="ad-preview">
               <h1>{a.title}</h1>
               {a.excerpt && <p className="ad-lead">{a.excerpt}</p>}
-              {a.coverImage?.url && <img src={a.coverImage.url} alt="" className="ad-cover" />}
+              {a.coverVideo?.url
+              ? <BlogBlocks blocks={[{ type: 'video', data: { url: a.coverVideo.url } }]} />
+              : a.coverImage?.url && <img src={a.coverImage.url} alt="" className="ad-cover" />}
               <BlogBlocks blocks={a.blocks} html={a.contentHtml} />
             </div>
           ) : (
@@ -320,10 +322,13 @@ export function ArticleEditor() {
 
           <section className="ad-panel">
             <h3>Portada</h3>
-            {a.coverImage?.url && <img src={a.coverImage.url} alt="" className="ad-cover" />}
+            <p className="ad-sub">Pon una imagen o un vídeo (YouTube, Vimeo o mp4). Si no pones ninguno, en el listado se usa la primera imagen o vídeo del artículo.</p>
+            {a.coverVideo?.url
+              ? <BlogBlocks blocks={[{ type: 'video', data: { url: a.coverVideo.url } }]} />
+              : a.coverImage?.url && <img src={a.coverImage.url} alt="" className="ad-cover" />}
             <UrlWithUpload label="Imagen" value={a.coverImage?.url} accept="image/*" onChange={(url) => setIn('coverImage', { url })} />
             <F label="Texto alternativo"><input value={a.coverImage?.alt || ''} onChange={(e) => setIn('coverImage', { alt: e.target.value })} /></F>
-            <UrlWithUpload label="Vídeo de portada (opcional, sustituye a la imagen)" value={a.coverVideo?.url} accept="video/*" onChange={(url) => setIn('coverVideo', { url })} />
+            <UrlWithUpload label="Vídeo de portada (si lo pones, se muestra en vez de la imagen)" value={a.coverVideo?.url} accept="video/*" onChange={(url) => setIn('coverVideo', { url })} />
           </section>
 
           <section className="ad-panel">

@@ -16,7 +16,23 @@ const cleanEmbed = (html) => {
 export const headingId = (text, i) =>
   `h-${i}-${String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').slice(0, 50)}`
 
-function Video({ d }) {
+// YouTube/Vimeo → URL de embed (por si el bloque aún no pasó por la API)
+function toEmbed(d) {
+  if (d.embedUrl) return d
+  try {
+    const u = new URL(d.url)
+    if (/youtube\.com|youtu\.be/.test(u.hostname)) {
+      const id = u.hostname.includes('youtu.be') ? u.pathname.slice(1) : (u.searchParams.get('v') || u.pathname.split('/').pop())
+      return { ...d, provider: 'youtube', embedUrl: `https://www.youtube-nocookie.com/embed/${id}` }
+    }
+    if (/vimeo\.com/.test(u.hostname)) return { ...d, provider: 'vimeo', embedUrl: `https://player.vimeo.com/video/${u.pathname.split('/').filter(Boolean).pop()}` }
+  } catch { /* URL incompleta */ }
+  return { ...d, provider: 'file', embedUrl: d.url }
+}
+
+function Video({ d: raw }) {
+  const d = toEmbed(raw)
+  if (!d.url && !d.embedUrl) return null
   if (d.provider === 'youtube' || d.provider === 'vimeo' || (d.embedUrl && d.embedUrl !== d.url)) {
     return (
       <div className="bb-video">
