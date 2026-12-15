@@ -1,6 +1,9 @@
 Options -MultiViews
+DirectorySlash Off
 RewriteEngine On
 RewriteBase /
+
+ErrorDocument 404 /404.html
 
 # Formulario de contacto -> intermediario PHP hacia Zoho CRM
 RewriteRule ^api/contact/?$ api/contact.php [L]
@@ -8,8 +11,26 @@ RewriteRule ^api/contact/?$ api/contact.php [L]
 # Herramienta interna /tiktok -> intermediario PHP hacia Make
 RewriteRule ^api/tiktok/?$ api/tiktok.php [L]
 
-# SPA: cualquier ruta que no sea un archivo o carpeta real la sirve index.html
-# (así al recargar /about, /Real-life-cases, etc. no sale "Not Found")
-RewriteCond %{REQUEST_FILENAME} !-f
+# Home
+RewriteRule ^$ index.html [L]
+
+# Quitar la barra final (/about/ -> /about) para no duplicar URLs
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Archivos reales (JS, CSS, imágenes, sitemap…) se sirven tal cual
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Páginas con su HTML propio para buscadores (generado en el build en __seo/)
+RewriteCond %{DOCUMENT_ROOT}/__seo/$1.html -f
+RewriteRule ^(.+)$ __seo/$1.html [L]
+
+# Rutas de la app que se resuelven en el navegador:
+# artículos del blog publicados después del último build, admin y herramientas internas
+RewriteRule ^(blog/[^/]+|admin(/.*)?|tiktok)$ index.html [L]
+
+# Cualquier otra URL: 404 de verdad (no redirigir a la home)
+RewriteCond %{REQUEST_URI} !^/(index|404)\.html$
+RewriteCond %{REQUEST_URI} !^/__seo/
+RewriteRule ^ - [R=404,L]

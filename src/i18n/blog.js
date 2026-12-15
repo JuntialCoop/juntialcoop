@@ -49,6 +49,8 @@ const es = {
   error: 'No se pudo cargar. Inténtalo de nuevo.',
   updated: 'actualizado',
   confirmDelete: '¿Borrar este comentario?',
+  notFoundTitle: 'Página no encontrada',
+  notFoundText: 'La página que buscas no existe o se ha movido. Vuelve al inicio o echa un vistazo al blog.',
 }
 
 const en = {
@@ -101,6 +103,8 @@ const en = {
   error: 'Could not load. Please try again.',
   updated: 'updated',
   confirmDelete: 'Delete this comment?',
+  notFoundTitle: 'Page not found',
+  notFoundText: 'The page you are looking for does not exist or has moved. Go back home or browse the blog.',
 }
 
 export const blog = { es, en, fr: es, ca: es }

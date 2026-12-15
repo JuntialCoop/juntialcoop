@@ -105,6 +105,15 @@ export default function BlogPost() {
       setMeta('property', 'og:description', a.seo?.description || a.excerpt)
       setMeta('property', 'og:image', a.seo?.ogImage || a.coverImage?.url)
       setMeta('property', 'og:type', 'article')
+      let ld = document.getElementById('ld-article')
+      if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-article'; document.head.appendChild(ld) }
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title,
+        description: a.seo?.description || a.excerpt, image: [a.seo?.ogImage || a.coverImage?.url || 'https://juntial.es/og-image.png'],
+        datePublished: a.publishedAt, dateModified: a.updatedAt || a.publishedAt,
+        author: a.author?.name ? { '@type': 'Person', name: a.author.name } : { '@id': 'https://juntial.es/#organization' },
+        publisher: { '@id': 'https://juntial.es/#organization' }, mainEntityOfPage: `https://juntial.es/blog/${a.slug}`, inLanguage: 'es',
+      })
     }).catch((e) => setStatus(e.status === 404 ? 'notfound' : 'error'))
     blogApi.related(slug).then((d) => setRelated(d.items)).catch(() => {})
     loadComments()

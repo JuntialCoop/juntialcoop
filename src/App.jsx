@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop'
 import RouteMeta from './components/RouteMeta/RouteMeta'
@@ -11,6 +11,7 @@ import IntegracionZohoOne from './pages/IntegracionZohoOne/IntegracionZohoOne'
 import LegalPage from './pages/Legal/LegalPage'
 import TikTokPublisher from './pages/TikTokPublisher/TikTokPublisher'
 import { lazy, Suspense } from 'react'
+import NotFound from './pages/NotFound/NotFound'
 // Blog y admin se cargan solo al entrar (no pesan en el resto de la web)
 const Blog = lazy(() => import('./pages/Blog/Blog'))
 const BlogPost = lazy(() => import('./pages/Blog/BlogPost'))
@@ -39,7 +40,7 @@ function App() {
           <Route path={legalRoutes.cookies} element={<LegalPage doc="cookies" />} />
           {/* Herramienta interna: sin enlace en menús, solo accesible por URL */}
           <Route path="/tiktok" element={<TikTokPublisher />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         {/* Panel del blog: fuera del Layout, sin enlace en menús */}
         <Route path="/admin/*" element={wrap(<Admin />)} />
