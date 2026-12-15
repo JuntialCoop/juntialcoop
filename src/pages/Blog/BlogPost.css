@@ -15,7 +15,7 @@
 .bp-actions { display: flex; gap: 8px; }
 .bp-actions > *, .bp-useful button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; }
 .bp-actions .is-on, .bp-useful .is-on { border-color: #FDA4AF; background: rgba(225, 29, 72, .08); color: #E11D48; }
-.bp-cover { aspect-ratio: 16 / 9; }
+.bp-cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
 
 .bp-toc { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 15px; }
 .bp-toc ol { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
