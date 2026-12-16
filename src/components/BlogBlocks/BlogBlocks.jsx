@@ -1,5 +1,7 @@
 // Pinta el cuerpo de un artículo a partir de sus bloques.
 import DOMPurify from 'dompurify'
+import { optImg } from '../../lib/blogApi'
+import OptImg from './OptImg'
 import './BlogBlocks.css'
 
 const clean = (html) => DOMPurify.sanitize(html || '', { ADD_ATTR: ['target', 'rel'] })
@@ -41,7 +43,8 @@ function Video({ d: raw }) {
       </div>
     )
   }
-  return <video className="bb-video-file" src={d.url} poster={d.poster} controls preload="metadata" playsInline />
+  // preload="none": el vídeo no se descarga hasta que se pulsa play
+  return <video className="bb-video-file" src={d.url} poster={d.poster ? optImg(d.poster, 1200) : undefined} controls preload="none" playsInline />
 }
 
 function Caption({ text }) {
@@ -75,12 +78,12 @@ export default function BlogBlocks({ blocks = [], html }) {
               </figure>
             )
           case 'image':
-            return <figure key={i}><img src={d.url} alt={d.alt || ''} loading="lazy" /><Caption text={d.caption} /></figure>
+            return <figure key={i}><OptImg src={d.url} alt={d.alt} /><Caption text={d.caption} /></figure>
           case 'gallery':
             return (
               <figure key={i}>
                 <div className="bb-gallery">
-                  {(d.images || []).map((img, j) => <img key={j} src={img.url} alt={img.alt || ''} loading="lazy" />)}
+                  {(d.images || []).map((img, j) => <OptImg key={j} src={img.url} alt={img.alt} sizes="(max-width: 860px) 50vw, 260px" w={480} />)}
                 </div>
                 <Caption text={d.caption} />
               </figure>

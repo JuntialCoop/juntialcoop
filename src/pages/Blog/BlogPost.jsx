@@ -248,7 +248,7 @@ export default function BlogPost() {
 
         {post.coverVideo?.url
           ? <BlogBlocks blocks={[{ type: 'video', data: post.coverVideo }]} />
-          : post.coverImage?.url && <Cover post={post} className="bp-cover" />}
+          : post.coverImage?.url && <Cover post={{ media: { type: 'image', url: post.coverImage.url, alt: post.coverImage.alt } }} className="bp-cover" sizes="(max-width: 860px) 100vw, 760px" eager />}
 
         {toc.length > 2 && (
           <nav className="bp-toc" aria-label={tb.inThisArticle}>
@@ -298,7 +298,7 @@ export default function BlogPost() {
             <div className="bp-related__grid">
               {related.map((p) => (
                 <Link key={p._id} to={`/blog/${p.slug}`} className="bp-related__item">
-                  <Cover post={p} />
+                  <Cover post={p} sizes="(max-width: 860px) 100vw, 360px" />
                   <b>{p.title}</b>
                 </Link>
               ))}

@@ -82,6 +82,14 @@ export const adminApi = {
   },
 }
 
+// Imagen optimizada por la API (redimensionada, WebP y cacheada). Si la URL no es de un origen
+// permitido, la API redirige al original, así que siempre se ve.
+const OPT_HOSTS = /(zohopublic\.|zoho\.(eu|com)|juntial\.es|ytimg\.com|googleusercontent\.com)/i
+export const canOptimize = (url) => !!url && /^https:\/\//.test(url) && OPT_HOSTS.test(url) && !/\.(gif|svg)(\?|$)/i.test(url)
+export const optImg = (url, w = 800) => (canOptimize(url) ? `${BLOG_API}/media/img?w=${w}&u=${encodeURIComponent(url)}` : url)
+export const optSrcSet = (url, widths = [480, 800, 1200, 1600]) =>
+  canOptimize(url) ? widths.map((w) => `${optImg(url, w)} ${w}w`).join(', ') : undefined
+
 export function formatDate(d, lang = 'es') {
   if (!d) return ''
   return new Date(d).toLocaleDateString(lang === 'ca' ? 'ca-ES' : lang, { day: 'numeric', month: 'short', year: 'numeric' })

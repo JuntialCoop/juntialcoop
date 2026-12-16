@@ -100,7 +100,7 @@ function BlockFields({ b, set }) {
     case 'image':
       return <><UrlWithUpload value={d.url} onChange={(url) => up({ url })} accept="image/*" />{inp('alt', 'Texto alternativo')}{inp('caption', 'Pie de foto')}</>
     case 'video':
-      return <><UrlWithUpload value={d.url} onChange={(url) => up({ url, embedUrl: undefined, provider: undefined })} accept="video/*" label="URL de YouTube, Vimeo o mp4" />{inp('caption', 'Pie')}{inp('poster', 'Imagen de portada (solo mp4)')}</>
+      return <><UrlWithUpload value={d.url} onChange={(url) => up({ url, embedUrl: undefined, provider: undefined })} accept="video/*" label="URL de YouTube, Vimeo o mp4" />{inp('caption', 'Pie')}<UrlWithUpload label="Imagen de portada del vídeo (solo mp4; sin ella se ve negro hasta pulsar play)" value={d.poster} accept="image/*" onChange={(poster) => up({ poster })} /></>
     case 'audio':
       return <><UrlWithUpload value={d.url} onChange={(url) => up({ url })} accept="audio/*" />{inp('caption', 'Pie')}</>
     case 'file':
@@ -224,7 +224,7 @@ export function ArticleEditor() {
       tags: tagText.split(',').map((t) => t.trim()).filter(Boolean),
       category: a.category || null, author: a.author || null,
       blocks: a.blocks.map(({ type, data }) => ({ type, data })),
-      coverVideo: a.coverVideo?.url ? { url: a.coverVideo.url } : {},
+      coverVideo: a.coverVideo?.url ? { url: a.coverVideo.url, poster: a.coverVideo.poster || '' } : {},
     }
   }
 
@@ -329,6 +329,9 @@ export function ArticleEditor() {
             <UrlWithUpload label="Imagen" value={a.coverImage?.url} accept="image/*" onChange={(url) => setIn('coverImage', { url })} />
             <F label="Texto alternativo"><input value={a.coverImage?.alt || ''} onChange={(e) => setIn('coverImage', { alt: e.target.value })} /></F>
             <UrlWithUpload label="Vídeo de portada (si lo pones, se muestra en vez de la imagen)" value={a.coverVideo?.url} accept="video/*" onChange={(url) => setIn('coverVideo', { url })} />
+            {a.coverVideo?.url && !/youtu|vimeo/.test(a.coverVideo.url) && (
+              <UrlWithUpload label="Imagen de portada del vídeo (recomendado: carga mucho más rápido)" value={a.coverVideo?.poster} accept="image/*" onChange={(poster) => setIn('coverVideo', { poster })} />
+            )}
           </section>
 
           <section className="ad-panel">

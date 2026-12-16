@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { blogApi, formatDate } from '../../lib/blogApi'
+import OptImg from '../../components/BlogBlocks/OptImg'
 import './Blog.css'
 
 export function Heart({ filled, size = 18 }) {
@@ -20,18 +21,15 @@ export function Bubble({ size = 18 }) {
 }
 
 // Miniatura: portada (imagen o vídeo) o, si no hay, la primera imagen/vídeo del artículo (media lo da la API)
-export function Cover({ post, className = '' }) {
+export function Cover({ post, className = '', sizes = '(max-width: 860px) 100vw, 680px', eager = false }) {
   const m = post.media || (post.coverImage?.url ? { type: 'image', url: post.coverImage.url, alt: post.coverImage.alt } : null)
-  if (m?.type === 'image') return <img className={`blog-cover ${className}`} src={m.url} alt={m.alt || ''} loading="lazy" />
+  if (m?.type === 'image') return <OptImg className={`blog-cover ${className}`} src={m.url} alt={m.alt || ''} sizes={sizes} eager={eager} />
   if (m?.type === 'video') {
     const thumb = m.poster || (m.provider === 'youtube' && m.videoId ? `https://i.ytimg.com/vi/${m.videoId}/hqdefault.jpg` : '')
     return (
       <div className={`blog-cover blog-cover--video ${className}`}>
-        {thumb
-          ? <img src={thumb} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none" }} />
-          : m.provider === 'file'
-            ? <video src={`${m.url}#t=0.5`} muted playsInline preload="metadata" aria-hidden="true" />
-            : null}
+        {/* Sin descargar el vídeo: miniatura (poster o la de YouTube) o fondo con ▶ */}
+        {thumb && <OptImg src={thumb} alt="" sizes={sizes} eager={eager} onError={(e) => { e.currentTarget.style.display = 'none' }} />}
         <span className="blog-cover__play" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </span>
@@ -143,7 +141,7 @@ export default function Blog() {
       {hero && (
         <section className="container">
           <Link to={`/blog/${hero.slug}`} className="blog-hero">
-            <Cover post={hero} className="blog-hero__img" />
+            <Cover post={hero} className="blog-hero__img" eager />
             <div className="blog-hero__body">
               <span className="blog-kicker">{tb.featured}{hero.category ? ` · ${hero.category.name}` : ''}</span>
               <h2>{hero.title}</h2>
@@ -175,7 +173,7 @@ export default function Blog() {
             {!loading && !error && !list.length && !hero && <p className="blog-msg">{tb.empty}</p>}
             {!loading && list.map((p) => (
               <Link key={p._id} to={`/blog/${p.slug}`} className="blog-row">
-                <Cover post={p} className="blog-row__img" />
+                <Cover post={p} className="blog-row__img" sizes="(max-width: 860px) 100vw, 220px" />
                 <div className="blog-row__body">
                   {p.category && <span className="blog-kicker">{p.category.name}</span>}
                   <h2>{p.title}</h2>
