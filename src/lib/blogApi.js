@@ -30,6 +30,7 @@ const qs = (o = {}) => {
 
 /* ----- Público ----- */
 export const blogApi = {
+  home: (params) => request('/blog-home' + qs(params)),
   posts: (params) => request('/posts' + qs(params)),
   post: (slug) => request(`/posts/${encodeURIComponent(slug)}`),
   related: (slug) => request(`/posts/${encodeURIComponent(slug)}/related`),

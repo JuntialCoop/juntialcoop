@@ -78,34 +78,40 @@ export default function Blog() {
   const tag = params.get('tag') || ''
   const q = params.get('q') || ''
 
-  const [cats, setCats] = useState([])
-  const [tags, setTags] = useState([])
-  const [popular, setPopular] = useState([])
-  const [featured, setFeatured] = useState(null)
-  const [items, setItems] = useState([])
+  // Última portada guardada: se pinta al instante y se refresca por detrás
+  const cacheKey = `jblog-home|${category}|${tag}|${q}`
+  const readCache = () => { try { return JSON.parse(localStorage.getItem(cacheKey)) } catch { return null } }
+  const [home, setHome] = useState(readCache)
+  const [items, setItems] = useState(() => readCache()?.list.items || [])
   const [page, setPage] = useState(1)
-  const [pages, setPages] = useState(1)
-  const [loading, setLoading] = useState(true)
+  const [pages, setPages] = useState(() => readCache()?.list.pages || 1)
+  const [loading, setLoading] = useState(() => !readCache())
   const [error, setError] = useState('')
   const [search, setSearch] = useState(q)
 
-  useEffect(() => {
-    document.title = `${tb.title} | Juntial`
-    blogApi.categories().then((d) => setCats(d.items)).catch(() => {})
-    blogApi.tags().then((d) => setTags(d.items.slice(0, 16))).catch(() => {})
-    blogApi.posts({ sort: 'popular', limit: 4 }).then((d) => setPopular(d.items)).catch(() => {})
-    blogApi.posts({ featured: 'true', limit: 1 }).then((d) => setFeatured(d.items[0] || null)).catch(() => {})
-  }, [tb.title])
+  useEffect(() => { document.title = `${tb.title} | Juntial` }, [tb.title])
 
   useEffect(() => {
     let alive = true
-    setLoading(true); setError('')
-    blogApi.posts({ category, tag, q, page: 1, limit: 8 })
-      .then((d) => { if (alive) { setItems(d.items); setPages(d.pages); setPage(1) } })
-      .catch(() => alive && setError(tb.error))
+    const c = readCache()
+    if (c) { setHome(c); setItems(c.list.items); setPages(c.list.pages); setLoading(false) } else setLoading(true)
+    setError(''); setPage(1)
+    blogApi.home({ cat: category, tag, q, limit: 8 })
+      .then((d) => {
+        if (!alive) return
+        setHome(d); setItems(d.list.items); setPages(d.list.pages)
+        try { localStorage.setItem(cacheKey, JSON.stringify(d)) } catch { /* lleno */ }
+      })
+      .catch(() => alive && !c && setError(tb.error))
       .finally(() => alive && setLoading(false))
     return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, tag, q, tb.error])
+
+  const cats = home?.categories || []
+  const tags = home?.tags || []
+  const popular = home?.popular || []
+  const featured = home?.featured || null
 
   const more = async () => {
     const d = await blogApi.posts({ category, tag, q, page: page + 1, limit: 8 })
