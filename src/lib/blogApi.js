@@ -30,9 +30,17 @@ const qs = (o = {}) => {
 
 /* ----- Público ----- */
 export const blogApi = {
-  home: (params) => request('/blog-home' + qs(params)),
+  home: (params) => {
+    const pre = window.__blogPrefetch?.home
+    if (pre && pre.key === qs(params).slice(1)) { window.__blogPrefetch.home = null; return pre.p }
+    return request('/blog-home' + qs(params))
+  },
   posts: (params) => request('/posts' + qs(params)),
-  post: (slug) => request(`/posts/${encodeURIComponent(slug)}`),
+  post: (slug) => {
+    const pre = window.__blogPrefetch?.post
+    if (pre && pre.slug === slug) { window.__blogPrefetch.post = null; return pre.p }
+    return request(`/posts/${encodeURIComponent(slug)}`)
+  },
   related: (slug) => request(`/posts/${encodeURIComponent(slug)}/related`),
   categories: () => request('/categories'),
   tags: () => request('/tags'),

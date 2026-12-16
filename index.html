@@ -110,16 +110,45 @@
       ]
     }
     </script>
+      <link rel="preconnect" href="https://blogapi.juntial.es" crossorigin />
+    <link rel="dns-prefetch" href="https://blogapi.juntial.es" />
   </head>
   <body>
+    <script>
+      // Blog: pide los datos YA, en paralelo con la descarga del código de la web
+      (function () {
+        var p = location.pathname, api = 'https://blogapi.juntial.es/api'
+        var get = function (u) { return fetch(api + u, { credentials: 'include' }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status) }) }
+        window.__blogPrefetch = {}
+        if (p === '/blog') {
+          var q = new URLSearchParams(location.search), s = new URLSearchParams()
+          if (q.get('cat')) s.set('cat', q.get('cat')); if (q.get('tag')) s.set('tag', q.get('tag')); if (q.get('q')) s.set('q', q.get('q'))
+          s.set('limit', '8')
+          window.__blogPrefetch.home = { key: s.toString(), p: get('/blog-home?' + s) }
+          window.__blogPrefetch.home.p.catch(function () {})
+        } else if (/^\/blog\/[^/]+$/.test(p)) {
+          var slug = p.split('/')[2]
+          window.__blogPrefetch.post = { slug: slug, p: get('/posts/' + slug) }
+          window.__blogPrefetch.post.p.catch(function () {})
+        }
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
     <!-- Chat de atención (respond.io) -->
-    <script
-      id="respondio__widget"
-      src="https://cdn.respond.io/webchat/widget/widget.js?cId=9acc63c51ab11c422279c5a4a348e4f"
-      defer
-    ></script>
+    <!-- Se carga cuando la página ya es visible, para no competir con el contenido -->
+    <script>
+      window.addEventListener('load', function () {
+        var go = function () {
+          var s = document.createElement('script')
+          s.id = 'respondio__widget'
+          s.src = 'https://cdn.respond.io/webchat/widget/widget.js?cId=9acc63c51ab11c422279c5a4a348e4f'
+          s.defer = true
+          document.body.appendChild(s)
+        }
+        if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3500 }); else setTimeout(go, 2500)
+      })
+    </script>
   </body>
 </html>

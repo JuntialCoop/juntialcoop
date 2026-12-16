@@ -19,6 +19,10 @@ const FADE_MS = 500
 export function shouldShowSplash() {
   if (typeof window === 'undefined' || typeof performance === 'undefined') return true
 
+  // Solo en la home: en el blog, artículos y demás páginas abiertas directamente
+  // (Google, enlaces compartidos) el contenido se ve al instante.
+  if (window.location.pathname !== '/') return false
+
   const [entry] = performance.getEntriesByType?.('navigation') || []
   const navType = entry?.type
 
